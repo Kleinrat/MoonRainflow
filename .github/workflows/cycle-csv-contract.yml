@@ -1,0 +1,19 @@
+name: Cycle CSV contract
+on:
+  push:
+    branches: [verification/row-rules-action]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate the received cycle CSV
+        uses: Kleinrat/MoonFriction@4fa1b99f14a75ce88ea95035d82b1bdfcabe9018
+        with:
+          csv: verification/row-rules/received.csv
+          schema: verification/row-rules/cycles.schema.json

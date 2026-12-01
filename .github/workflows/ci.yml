@@ -49,5 +49,8 @@ jobs:
           moon -C "$tool" build src/api --target js --release
           node cmd/rainflow.mjs examples/mathworks-nine.txt > "$RUNNER_TEMP/cycles.csv"
           node cmd/rainflow.mjs --min-range 10 examples/mathworks-nine.txt > "$RUNNER_TEMP/no-cycles.csv"
+          # Negative control for the fork only: change the one full cycle's weight.
+          test "$(sed -n '4p' "$RUNNER_TEMP/cycles.csv")" = '4,5,4,1,2'
+          sed -i '4s/,2$/,3/' "$RUNNER_TEMP/cycles.csv"
           node "$tool/scripts/cli.mjs" validate-stream examples/cycles.schema.json "$RUNNER_TEMP/cycles.csv"
           node "$tool/scripts/cli.mjs" validate-stream examples/cycles.schema.json "$RUNNER_TEMP/no-cycles.csv"

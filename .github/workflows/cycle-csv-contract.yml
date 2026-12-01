@@ -13,7 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Validate the received cycle CSV
-        uses: Kleinrat/MoonFriction@4fa1b99f14a75ce88ea95035d82b1bdfcabe9018
+        uses: Kleinrat/MoonFriction@26e23cb9b6b31208c742a0c899691f7faab4fd33
         with:
           csv: verification/row-rules/received.csv
           schema: verification/row-rules/cycles.schema.json
